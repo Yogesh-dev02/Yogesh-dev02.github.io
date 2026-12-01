@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yogesh Srivastava - Aspiring Software Developer and Web Developer. Explore my projects, skills and coding journey.">
+  <title>Yogesh Srivastava | Developer Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- IMPORTANT: CSS FILE CONNECTION -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">Y<span>.</span>S</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+          <p class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR LEARNING & OPPORTUNITIES</p>
+
+          <h1>Hello, I'm <span class="gradient-text">Yogesh Srivastava</span></h1>
+
+          <h2>I'm an <span id="typingText">Aspiring Developer</span><span class="cursor">|</span></h2>
+
+          <p class="hero-description">
+            An aspiring software developer passionate about coding,
+            problem solving, web development and learning new technologies.
+            I enjoy turning ideas into practical projects.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+
+          <div class="social-links">
+            <a href="https://github.com/Yogesh-dev02" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/yogeshsrivastava2630177/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://www.hackerrank.com/profile/2630177_Yogesh" target="_blank" rel="noopener noreferrer">HackerRank ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="profile-glow"></div>
+          <div class="profile-card">
+            <div class="profile-image">
+              <img src="yogesh-profile.jpg" alt="Yogesh Srivastava"
+                   onerror="this.style.display='none';document.getElementById('profileFallback').style.display='grid';">
+              <div class="profile-fallback" id="profileFallback">YS</div>
+            </div>
+            <div class="profile-info">
+              <h3>Yogesh Srivastava</h3>
+              <p>Aspiring Software Developer</p>
+            </div>
+            <div class="floating-badge badge-one">💻 C Programmer</div>
+            <div class="floating-badge badge-two">🚀 Always Learning</div>
+          </div>
+        </div>
+
+      </div>
+      <a href="#about" class="scroll-indicator">SCROLL TO EXPLORE ↓</a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">GET TO KNOW ME</p>
+          <h2>About <span class="gradient-text">Me</span></h2>
+          <p>A little introduction about my journey and goals.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card glass-card reveal">
+            <h3>My Introduction</h3>
+            <p>
+              Hi! I'm Yogesh Srivastava, an aspiring software developer
+              currently pursuing a Bachelor of Computer Applications.
+              I'm interested in software development, web development
+              and programming.
+            </p>
+            <p>
+              I have been learning C programming and exploring HTML,
+              CSS and JavaScript. I enjoy solving problems, building
+              small applications and improving my technical knowledge.
+            </p>
+            <p>
+              My goal is to become a skilled software developer and
+              create useful, meaningful digital products.
+            </p>
+            <a href="#contact" class="text-link">Let's Connect ↗</a>
+          </div>
+
+          <div class="about-details reveal">
+            <div class="detail-card glass-card">
+              <span class="detail-icon">🎓</span>
+              <div>
+                <h4>Education</h4>
+                <p>Bachelor of Computer Applications</p>
+              </div>
+            </div>
+            <div class="detail-card glass-card">
+              <span class="detail-icon">💻</span>
+              <div>
+                <h4>Interests</h4>
+                <p>Software & Web Development</p>
+              </div>
+            </div>
+            <div class="detail-card glass-card">
+              <span class="detail-icon">📍</span>
+              <div>
+                <h4>Location</h4>
+                <p>Kanpur, Uttar Pradesh, India</p>
+              </div>
+            </div>
+            <div class="detail-card glass-card">
+              <span class="detail-icon">🎯</span>
+              <div>
+                <h4>Current Focus</h4>
+                <p>Programming and Problem Solving</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">MY ACADEMIC BACKGROUND</p>
+          <h2>My <span class="gradient-text">Education</span></h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-card">
+              <span class="timeline-date">2026 – 2029</span>
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+              <h4>Pranveer Singh Institute of Technology (PSIT)</h4>
+              <p>Building foundations in computer applications, programming and software development.</p>
+              <span class="tag">Undergraduate</span>
+            </div>
+          </div>
+
+          <!-- ADDED: CLASS 12 -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-card">
+              <span class="timeline-date">2026</span>
+              <h3>Class 12 - Intermediate</h3>
+              <h4>BNSD Inter College</h4>
+              <p>Successfully completed Class 12 in 2026.</p>
+              <span class="tag">Percentage: 70.6%</span>
+            </div>
+          </div>
+
+          <!-- ADDED: CLASS 10 -->
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-card">
+              <span class="timeline-date">2023</span>
+              <h3>Class 10 - High School</h3>
+              <h4>NLK Vidhya Mandir Inter College</h4>
+              <p>Successfully completed Class 10 in 2023.</p>
+              <span class="tag">Percentage: 80.16%</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">WHAT I'M LEARNING</p>
+          <h2>My Technical <span class="gradient-text">Skills</span></h2>
+          <p>Technologies and concepts I'm exploring and practising.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card glass-card reveal">
+            <span class="skill-icon">C</span>
+            <h3>C Programming</h3>
+            <p>Fundamentals, functions, arrays, structures and file handling.</p>
+            <div class="skill-track"><span style="width:75%"></span></div>
+          </div>
+          <div class="skill-card glass-card reveal">
+            <span class="skill-icon">🌐</span>
+            <h3>HTML</h3>
+            <p>Building the structure of web pages and applications.</p>
+            <div class="skill-track"><span style="width:65%"></span></div>
+          </div>
+          <div class="skill-card glass-card reveal">
+            <span class="skill-icon">🎨</span>
+            <h3>CSS</h3>
+            <p>Styling, layouts, responsive design and animations.</p>
+            <div class="skill-track"><span style="width:55%"></span></div>
+          </div>
+          <div class="skill-card glass-card reveal">
+            <span class="skill-icon">JS</span>
+            <h3>JavaScript</h3>
+            <p>Currently learning programming for interactive websites.</p>
+            <div class="skill-track"><span style="width:35%"></span></div>
+          </div>
+          <div class="skill-card glass-card reveal">
+            <span class="skill-icon">🧠</span>
+            <h3>Problem Solving</h3>
+            <p>Practising programming logic and algorithmic thinking.</p>
+            <div class="skill-track"><span style="width:50%"></span></div>
+          </div>
+          <div class="skill-card glass-card reveal">
+            <span class="skill-icon">⚙️</span>
+            <h3>Git & GitHub</h3>
+            <p>Exploring repositories and source-code management.</p>
+            <div class="skill-track"><span style="width:40%"></span></div>
+          </div>
+        </div>
+        <p class="muted-note">Skill bars are illustrative self-assessments. Adjust them to reflect your actual experience.</p>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section class="section section-alt" id="journey">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">MY DEVELOPMENT JOURNEY</p>
+          <h2>Learning & <span class="gradient-text">Growth</span></h2>
+        </div>
+
+        <div class="journey-grid">
+          <div class="journey-card glass-card reveal">
+            <span>01</span>
+            <h3>Learning Programming</h3>
+            <p>Developing programming fundamentals with C and practising problem solving.</p>
+          </div>
+          <div class="journey-card glass-card reveal">
+            <span>02</span>
+            <h3>Building Projects</h3>
+            <p>Creating practical applications to apply programming concepts.</p>
+          </div>
+          <div class="journey-card glass-card reveal">
+            <span>03</span>
+            <h3>Exploring Web Development</h3>
+            <p>Learning HTML, CSS and JavaScript to build interactive websites.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">MY DEVELOPMENT JOURNEY</p>
+          <h2>Featured <span class="gradient-text">Projects</span></h2>
+          <p>Some of the programming projects available on my GitHub.</p>
+        </div>
+
+        <div class="filter-buttons reveal">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="c">C Programming</button>
+          <button class="filter-btn" data-filter="web">Web Development</button>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card glass-card reveal" data-category="c">
+            <div class="project-top"><span>🧮</span><span class="project-number">01</span></div>
+            <p class="project-category">C Programming</p>
+            <h3>Calculator</h3>
+            <p>Menu-driven calculator performing arithmetic operations using switch-case.</p>
+            <div class="project-tags"><span>C</span><span>Switch Case</span></div>
+            <a href="https://github.com/Yogesh-dev02/CodeAlpha_Calculator" target="_blank" rel="noopener noreferrer" class="project-link">View Source Code ↗</a>
+          </article>
+
+          <article class="project-card glass-card reveal" data-category="c">
+            <div class="project-top"><span>📊</span><span class="project-number">02</span></div>
+            <p class="project-category">C Programming</p>
+            <h3>Matrix Operations</h3>
+            <p>Matrix addition, multiplication and transpose using 2D arrays.</p>
+            <div class="project-tags"><span>C</span><span>Arrays</span></div>
+            <a href="https://github.com/Yogesh-dev02/CodeAlpha_MatrixOperations" target="_blank" rel="noopener noreferrer" class="project-link">View Source Code ↗</a>
+          </article>
+
+          <article class="project-card glass-card reveal" data-category="c">
+            <div class="project-top"><span>🎓</span><span class="project-number">03</span></div>
+            <p class="project-category">C Programming</p>
+            <h3>Student Management</h3>
+            <p>Student record management using structures and file handling.</p>
+            <div class="project-tags"><span>C</span><span>File Handling</span></div>
+            <a href="https://github.com/Yogesh-dev02/CodeAlpha_StudentManagementSystem" target="_blank" rel="noopener noreferrer" class="project-link">View Source Code ↗</a>
+          </article>
+
+          <article class="project-card glass-card reveal" data-category="c">
+            <div class="project-top"><span>🏦</span><span class="project-number">04</span></div>
+            <p class="project-category">C Programming</p>
+            <h3>Bank Management</h3>
+            <p>Bank account management with account creation, deposits, withdrawals and balance enquiries.</p>
+            <div class="project-tags"><span>C</span><span>Structures</span><span>Files</span></div>
+            <a href="https://github.com/Yogesh-dev02/CodeAlpha_BankManagementSystem" target="_blank" rel="noopener noreferrer" class="project-link">View Source Code ↗</a>
+          </article>
+
+          <article class="project-card glass-card reveal" data-category="web">
+            <div class="project-top"><span>🖩</span><span class="project-number">05</span></div>
+            <p class="project-category">Web Development</p>
+            <h3>Interactive Calculator</h3>
+            <p>A browser-based calculator with arithmetic operations, decimal handling and keyboard input.</p>
+            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <a href="https://www.linkedin.com/in/yogeshsrivastava2630177/" target="_blank" rel="noopener noreferrer" class="project-link">View on LinkedIn ↗</a>
+          </article>
+
+        </div>
+
+        <div class="center-button">
+          <a href="https://github.com/Yogesh-dev02" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Explore All GitHub Repositories ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section section-alt" id="certifications">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">CONTINUOUS LEARNING</p>
+          <h2>Courses & <span class="gradient-text">Certifications</span></h2>
+        </div>
+
+        <div class="cert-grid">
+          <div class="cert-card glass-card reveal">
+            <span class="cert-icon">💻</span>
+            <p class="cert-issuer">Simplilearn</p>
+            <h3>C Programming Basics</h3>
+            <p>Course completion in C programming fundamentals.</p>
+          </div>
+
+          <div class="cert-card glass-card reveal">
+            <span class="cert-icon">🤖</span>
+            <p class="cert-issuer">be10X</p>
+            <h3>AI Tools & Side Income Workshop</h3>
+            <p>Participation in a one-day workshop on AI tools.</p>
+          </div>
+
+          <div class="cert-card glass-card reveal">
+            <span class="cert-icon">🏅</span>
+            <p class="cert-issuer">HackerRank</p>
+            <h3>C Programming Badge</h3>
+            <p>Completed Introduction challenges in C and earned a first C badge.</p>
+          </div>
+
+          <div class="cert-card glass-card reveal">
+            <span class="cert-icon">🌐</span>
+            <p class="cert-issuer">EY & Microsoft</p>
+            <h3>AI Skills Passport</h3>
+            <p>Completed General and Employability sections.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB -->
+    <section class="section" id="github">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">CODE. CREATE. CONTRIBUTE.</p>
+          <h2>My <span class="gradient-text">GitHub</span></h2>
+          <p>Explore my repositories and coding journey.</p>
+        </div>
+
+        <div class="github-card glass-card reveal">
+          <div class="github-profile">
+            <div class="github-avatar">YS</div>
+            <div>
+              <h3>Yogesh Srivastava</h3>
+              <p>@Yogesh-dev02</p>
+            </div>
+          </div>
+          <p class="github-bio">
+            Aspiring Software Developer | C Programmer | Passionate about
+            Coding, Problem Solving & Learning New Technologies 🚀
+          </p>
+
+          <div class="github-stats">
+            <div><strong id="repoCount">5</strong><span>Public Repositories</span></div>
+            <div><strong id="followerCount">—</strong><span>Followers</span></div>
+            <div><strong id="followingCount">—</strong><span>Following</span></div>
+          </div>
+          <p class="github-status" id="githubStatus">GitHub profile information</p>
+          <a href="https://github.com/Yogesh-dev02" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit My GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CODING PROFILES -->
+    <section class="section section-alt" id="profiles">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">FIND ME ONLINE</p>
+          <h2>Coding <span class="gradient-text">Profiles</span></h2>
+        </div>
+
+        <div class="profiles-grid">
+          <a href="https://github.com/Yogesh-dev02" target="_blank" rel="noopener noreferrer" class="profile-link glass-card reveal">
+            <span>🐙</span><div><h3>GitHub</h3><p>Projects and repositories</p></div><b>↗</b>
+          </a>
+          <a href="https://www.linkedin.com/in/yogeshsrivastava2630177/" target="_blank" rel="noopener noreferrer" class="profile-link glass-card reveal">
+            <span>💼</span><div><h3>LinkedIn</h3><p>Professional profile</p></div><b>↗</b>
+          </a>
+          <a href="https://www.hackerrank.com/profile/2630177_Yogesh" target="_blank" rel="noopener noreferrer" class="profile-link glass-card reveal">
+            <span>🏆</span><div><h3>HackerRank</h3><p>Coding challenges and badges</p></div><b>↗</b>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section class="section" id="resume">
+      <div class="container">
+        <div class="resume-card glass-card reveal">
+          <div>
+            <p class="eyebrow">WANT TO KNOW MORE?</p>
+            <h2>Download My <span class="gradient-text">Resume</span></h2>
+            <p>Get a quick overview of my education, skills and projects.</p>
+          </div>
+          <a href="resume.pdf" download class="btn btn-primary">Download Resume ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">LET'S CONNECT</p>
+          <h2>Get In <span class="gradient-text">Touch</span></h2>
+          <p>Have an opportunity, idea or project? Feel free to reach out.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-item glass-card">
+              <span>📧</span><div><h3>Email</h3><a href="mailto:srivastavayogesh424@gmail.com">srivastavayogesh424@gmail.com</a></div>
+            </div>
+            <div class="contact-item glass-card">
+              <span>📱</span><div><h3>Phone</h3><a href="tel:+919236387580">+91 92363 87580</a></div>
+            </div>
+            <div class="contact-item glass-card">
+              <span>📍</span><div><h3>Location</h3><p>Kanpur, Uttar Pradesh, India</p></div>
+            </div>
+          </div>
+
+          <form class="contact-form glass-card reveal" id="contactForm">
+            <h3>Send Me a Message</h3>
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label for="email">Your Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="message">Your Message</label>
+            <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+
+            <button type="submit" class="btn btn-primary">Send Message ↗</button>
+            <p class="form-note" id="formNote">This form opens your email application to send the message.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <a href="#home" class="logo">Y<span>.</span>S</a>
+      <p>Designed & Built by Yogesh Srivastava</p>
+      <p>© <span id="year"></span> All Rights Reserved.</p>
+      <a href="#home" class="back-top">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- IMPORTANT: JAVASCRIPT FILE CONNECTION -->
+  <script src="script.js"></script>
+</body>
+</html>
