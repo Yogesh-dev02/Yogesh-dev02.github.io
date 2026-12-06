@@ -175,37 +175,39 @@ async function loadGitHubData() {
 
 loadGitHubData();
 
-// CONTACT FORM
+// CONTACT FORM - sends voluntary enquiries to the portfolio owner's email
 const contactForm = document.getElementById("contactForm");
 
-contactForm.addEventListener("submit", function(event) {
+contactForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const message = document.getElementById("message").value.trim();
   const formNote = document.getElementById("formNote");
+  const submitButton = contactForm.querySelector('button[type="submit"]');
 
-  if (!name || !email || !message) {
-    formNote.textContent = "Please complete all fields.";
-    return;
+  if (!contactForm.reportValidity()) return;
+
+  submitButton.disabled = true;
+  formNote.textContent = "Sending your message...";
+
+  try {
+    const response = await fetch("https://formsubmit.co/ajax/srivastavayogesh424@gmail.com", {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: new FormData(contactForm)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.success !== "true") {
+      throw new Error(result.message || "The form service could not accept the message.");
+    }
+
+    contactForm.reset();
+    formNote.textContent = "Thank you! Your message has been sent successfully.";
+  } catch (error) {
+    formNote.textContent = "Sorry, your message could not be sent. Please email srivastavayogesh424@gmail.com directly.";
+    console.error("Contact form submission failed:", error);
+  } finally {
+    submitButton.disabled = false;
   }
-
-  const subject = encodeURIComponent("Portfolio Contact - " + name);
-
-  const body = encodeURIComponent(
-    "Name: " + name +
-    "\nEmail: " + email +
-    "\n\nMessage:\n" + message
-  );
-
-  const mailtoLink =
-    "mailto:srivastavayogesh424@gmail.com" +
-    "?subject=" + subject +
-    "&body=" + body;
-
-  formNote.textContent =
-    "Opening your email application. Send the message from there.";
-
-  window.location.href = mailtoLink;
 });
