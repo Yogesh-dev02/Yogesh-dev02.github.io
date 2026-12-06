@@ -502,17 +502,28 @@
 
           <form class="contact-form glass-card reveal" id="contactForm">
             <h3>Send Me a Message</h3>
+            <p class="form-note">Share your details voluntarily and I’ll get back to you.</p>
             <label for="name">Your Name</label>
-            <input type="text" id="name" placeholder="Enter your name" required>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Enter your name" maxlength="100" required>
 
             <label for="email">Your Email</label>
-            <input type="email" id="email" placeholder="Enter your email" required>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="Enter your email" maxlength="160" required>
+
+            <label for="purpose">Purpose of Contact</label>
+            <select id="purpose" name="purpose" required>
+              <option value="" disabled selected>Select a purpose</option>
+              <option>Job Opportunity</option>
+              <option>Internship</option>
+              <option>Project Collaboration</option>
+              <option>General Inquiry</option>
+            </select>
 
             <label for="message">Your Message</label>
-            <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message..." maxlength="3000" required></textarea>
 
             <button type="submit" class="btn btn-primary">Send Message ↗</button>
-            <p class="form-note" id="formNote">This form opens your email application to send the message.</p>
+            <p class="form-note" id="formNote" role="status" aria-live="polite">Your details will be sent to my email when you submit this form.</p>
+            <p class="form-note">Please don’t include passwords or sensitive personal information.</p>
           </form>
         </div>
       </div>
