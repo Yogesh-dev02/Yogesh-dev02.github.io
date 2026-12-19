@@ -158,6 +158,29 @@ article h3{margin-top:10px}
 [data-theme=night] .web div{background:#132538;color:#eef6ff}
 [data-theme=night] .web strong{background:var(--blue)}
 @media(max-width:480px){.logo span{display:none}}
+
+/* Project case studies: responsive details, accessible disclosures and actions */
+#projects .project-intro{max-width:74ch;margin:-12px 0 24px}
+#projects .grid{align-items:start}
+#projects .project-detail-card{min-width:0;gap:0}
+#projects .project-detail-card small{line-height:1.6}
+#projects .project-detail-card h3{line-height:1.16}
+#projects .project-overview{margin:12px 0 16px;max-width:none}
+#projects .project-features{list-style:disc;padding:0 0 0 20px;margin:0 0 20px;color:inherit;font-size:15px;line-height:1.5}
+#projects .project-features li{border:0;padding:3px 0}
+#projects .project-features li::marker{color:var(--blue)}
+#projects .project-details{align-self:stretch;border-top:1px solid var(--line);padding:13px 0 0;margin-top:auto}
+#projects .project-details summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:15px;min-height:28px}
+#projects .project-detail-body{padding:7px 0 0}
+#projects .project-detail-body p{font-size:15px;max-width:none;margin:0 0 10px;line-height:1.6}
+#projects .project-detail-body strong{color:var(--ink)}
+#projects .project-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-self:stretch}
+#projects .project-actions a{display:inline-flex;align-items:center;padding:8px 13px;border:1px solid var(--line);border-radius:8px;font-size:14px;line-height:1.4;margin:0}
+#projects .project-actions a:hover{border-color:var(--blue)}
+#projects .project-actions a:first-child:not(:only-child){background:var(--blue);border-color:var(--blue);color:#fff}
+[data-theme=night] #projects .project-actions a:first-child:not(:only-child){color:#09213a}
+@media(max-width:760px){#projects .grid{gap:16px}#projects .project-intro{margin-bottom:20px}}
+
 </style></head>
 <body>
 <header><a class="logo" href="#home" aria-label="Yogesh Srivastava home"><b>YS</b><span>Yogesh Srivastava</span></a>
@@ -175,18 +198,145 @@ article h3{margin-top:10px}
 <div class="actions"><a class="btn" href="#projects">View projects ↓</a><a href="https://github.com/Yogesh-dev02">GitHub ↗</a><a href="https://www.linkedin.com/in/yogeshsrivastava2630177/">LinkedIn ↗</a></div></div>
 <figure><img src="yogesh-profile.jpg" alt="Yogesh Srivastava on campus"><figcaption>Kanpur, India</figcaption></figure>
 </section>
-<section id="projects"><small>01 / Work</small><h2>Selected projects</h2>
-<div class="filters" hidden style="display:none"><button aria-pressed="true">All</button><button aria-pressed="false">C</button><button aria-pressed="false">Web</button><button aria-pressed="false">In progress</button></div>
+<section id="projects"><small>01 / Work</small><h2>My projects</h2>
+<p class="project-intro">Explore the applications and programming projects I have worked on, including their features, technical approach and source code where available.</p>
+<div class="filters" hidden style="display:none"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">C</button><button type="button" aria-pressed="false">Web</button><button type="button" aria-pressed="false">In progress</button></div>
 <div class="grid">
-<article data-type="C"><div class="preview" aria-hidden="true"><div><i></i><em>struct Student {</em><br>&nbsp; int rollNumber;<br>&nbsp; char name[50];<br><em>};</em></div></div><small>C · Structures · File handling</small><h3>Student Management</h3><p>Save student records to a file and retrieve them in later sessions using C structures and file handling.</p><a href="https://github.com/Yogesh-dev02/CodeAlpha_StudentManagementSystem" aria-label="View Student Management source on GitHub">View source ↗</a></article>
-<article data-type="Web"><div class="preview web" aria-hidden="true"><div><i></i><img src="yogesh-profile.jpg" alt="">Yogesh<br>Srivastava<strong></strong></div></div><small>HTML · CSS · JavaScript</small><h3>Personal Portfolio</h3><p>A responsive site built with HTML, CSS and JavaScript. Filter projects by topic and send an internship enquiry.</p><a href="https://github.com/Yogesh-dev02/Yogesh-dev02.github.io" aria-label="View Personal Portfolio source on GitHub">View source ↗</a></article>
-<article data-type="C"><small>C programming</small><h3>Matrix Operations</h3><p>Add, multiply and transpose matrices using two-dimensional arrays.</p><a href="https://github.com/Yogesh-dev02/CodeAlpha_MatrixOperations" aria-label="View Matrix Operations source on GitHub">View source ↗</a></article>
-<article data-type="C"><small>C programming</small><h3>Bank Management</h3><p>Simulate account creation, deposits, withdrawals and balance checks in a console program.</p><a href="https://github.com/Yogesh-dev02/CodeAlpha_BankManagementSystem" aria-label="View Bank Management source on GitHub">View source ↗</a></article>
-<article data-type="C"><small>C programming</small><h3>Calculator</h3><p>Choose an arithmetic operation from a menu and calculate the result using a switch statement.</p><a href="https://github.com/Yogesh-dev02/CodeAlpha_Calculator" aria-label="View Calculator source on GitHub">View source ↗</a></article>
-<article data-type="Web"><small>HTML · CSS · JavaScript</small><h3>Gradepath CGPA Calculator</h3><p>Calculate a credit-weighted CGPA and see the average SGPA needed to reach a graduation target. Works offline after setup.</p><a href="/gradepath/">Open CGPA calculator</a></article>
-<article data-type="Web"><small>Web</small><h3>Interactive Calculator</h3><p>A browser calculator with keyboard input and support for decimal numbers.</p></article>
-<article data-type="In progress"><small>In progress</small><h3>CredVault</h3><p>I’m working on a platform for issuing certificates and checking whether a certificate is valid.</p></article>
-<article data-type="In progress"><small>In progress</small><h3>Meet Me</h3><p>I’m developing a social media project to explore how people connect and share updates online.</p></article>
+<article data-type="Web" data-status="in-progress" class="project-detail-card">
+  <small>Social networking · Web &amp; Android · Prototype</small>
+  <h3>Meet Me</h3>
+  <p class="project-overview">A social networking app that brings everyday sharing, private conversations and communication into one mobile-friendly experience.</p>
+  <ul class="project-features" aria-label="Key features"><li>Share photos, posts and stories</li><li>Chat with friends and make voice or video calls</li><li>Explore Android APK and web-app versions</li></ul>
+  <details class="project-details">
+    <summary>Technical details</summary>
+    <div class="project-detail-body">
+      <p><strong>Technologies:</strong> React, JavaScript, Supabase, WebRTC, service workers and Android (Gradle).</p>
+      <p><strong>How it works:</strong> The browser client handles the interface; the project includes backend notification setup and a TURN relay credential function for calls.</p>
+      <p><strong>Current status:</strong> The public prototype and Android build are available to explore; backend reliability and device compatibility still need testing.</p>
+    </div>
+  </details>
+  <div class="project-actions"><a href="https://meetme-community.pages.dev/" aria-label="Open web app — Meet Me">Open web app ↗</a><a href="https://github.com/Yogesh-dev02/MeetMe" aria-label="View source — Meet Me">View source ↗</a></div>
+</article>
+<article data-type="Web" class="project-detail-card">
+  <small>Education · Progressive web app</small>
+  <h3>Gradepath — CGPA Calculator &amp; Target Planner</h3>
+  <p class="project-overview">Helps students understand their current academic performance and plan the grades they need to reach a target CGPA.</p>
+  <ul class="project-features" aria-label="Key features"><li>Calculate credit-weighted CGPA from semester SGPAs</li><li>Find the required average SGPA for remaining credits</li><li>Save inputs locally and use offline after setup</li></ul>
+  <details class="project-details">
+    <summary>Technical details</summary>
+    <div class="project-detail-body">
+      <p><strong>Technologies:</strong> HTML, CSS, JavaScript, localStorage, Web App Manifest and Service Worker.</p>
+      <p><strong>How it works:</strong> The calculator divides total earned grade points by completed credits. The planner subtracts earned grade points from the graduation target, then divides by remaining credits.</p>
+      <p><strong>Project scope:</strong> Supports a 10-point grading scale; results follow the credits and grades entered, not an official university transcript.</p>
+    </div>
+  </details>
+  <div class="project-actions"><a href="https://yogesh-dev02.github.io/gradepath/" aria-label="Open calculator — Gradepath — CGPA Calculator &amp; Target Planner">Open calculator ↗</a><a href="https://github.com/Yogesh-dev02/CGPA-Calculator" aria-label="View source — Gradepath — CGPA Calculator &amp; Target Planner">View source ↗</a></div>
+</article>
+<article data-type="Web" class="project-detail-card">
+  <small>Responsive website · Developer profile</small>
+  <h3>Personal Portfolio</h3>
+  <p class="project-overview">A personal website that presents my programming projects, technical skills, education and certifications for recruiters and collaborators.</p>
+  <ul class="project-features" aria-label="Key features"><li>Responsive layout with day/night appearance</li><li>Filterable project collection and résumé download</li><li>Contact form for internship and collaboration enquiries</li></ul>
+  <details class="project-details">
+    <summary>Technical details</summary>
+    <div class="project-detail-body">
+      <p><strong>Technologies:</strong> HTML5, CSS3, JavaScript, GitHub Pages and FormSubmit.</p>
+      <p><strong>How it works:</strong> Semantic HTML structures the pages; CSS handles responsive layouts and themes, and JavaScript manages project filtering, theme preferences and form submission.</p>
+      <p><strong>Project scope:</strong> The portfolio is deployed through GitHub Pages, with a separate source repository for the project.</p>
+    </div>
+  </details>
+  <div class="project-actions"><a href="https://yogesh-dev02.github.io/" aria-label="Visit portfolio — Personal Portfolio">Visit portfolio ↗</a><a href="https://github.com/Yogesh-dev02/Portfolio" aria-label="View source — Personal Portfolio">View source ↗</a></div>
+</article>
+<article data-type="In progress" data-status="in-progress" class="project-detail-card">
+  <small>Certificate verification · Proposed project</small>
+  <h3>CredVault</h3>
+  <p class="project-overview">A planned certificate issuance and verification platform intended to help training providers, students and recruiters check credential records.</p>
+  <ul class="project-features" aria-label="Key features"><li>Planned issuer dashboard with certificate records</li><li>Planned downloadable certificates with QR codes</li><li>Planned public ID lookup and revocation status</li></ul>
+  <details class="project-details">
+    <summary>Technical details</summary>
+    <div class="project-detail-body">
+      <p><strong>Technologies:</strong> Proposed stack: React, TypeScript, Supabase Auth, PostgreSQL, QR code generation and jsPDF.</p>
+      <p><strong>How it works:</strong> The proposed workflow saves a certificate record with a unique public ID, generates a PDF with a QR link, then retrieves the active or revoked status when someone checks it.</p>
+      <p><strong>Current status:</strong> Concept and build plan only. The verification service and security controls still require implementation and testing.</p>
+    </div>
+  </details>
+  
+</article>
+<article data-type="C" class="project-detail-card">
+  <small>C programming · Record management</small>
+  <h3>Student Management System</h3>
+  <p class="project-overview">A console application for managing student records without requiring a separate database. It stores names, roll numbers and marks in a binary file.</p>
+  <ul class="project-features" aria-label="Key features"><li>Add, display, search, update and delete student records</li><li>Search by roll number and prevent duplicate roll numbers</li><li>Retain records across sessions using students.dat</li></ul>
+  <details class="project-details">
+    <summary>Technical details</summary>
+    <div class="project-detail-body">
+      <p><strong>Technologies:</strong> C, structures, functions, switch-case, loops and binary file handling.</p>
+      <p><strong>How it works:</strong> Student structures are read and written with fread and fwrite. Updates seek to a matching record; deletions copy retained records into a temporary file.</p>
+      <p><strong>Project scope:</strong> Demonstrates CRUD operations, structured data and persistence in a command-line program.</p>
+    </div>
+  </details>
+  <div class="project-actions"><a href="https://github.com/Yogesh-dev02/CodeAlpha_StudentManagementSystem" aria-label="View source — Student Management System">View source ↗</a></div>
+</article>
+<article data-type="C" class="project-detail-card">
+  <small>C programming · Educational simulation</small>
+  <h3>Bank Account Management System</h3>
+  <p class="project-overview">A menu-driven banking simulation that models account creation and balance operations using local file storage.</p>
+  <ul class="project-features" aria-label="Key features"><li>Create accounts, deposit or withdraw and check balances</li><li>Reject duplicate accounts and non-positive transaction amounts</li><li>Prevent withdrawals above the available balance</li></ul>
+  <details class="project-details">
+    <summary>Technical details</summary>
+    <div class="project-detail-body">
+      <p><strong>Technologies:</strong> C, structures, functions, conditional statements and binary file handling.</p>
+      <p><strong>How it works:</strong> Each account structure contains an account number, name and balance. The program finds and updates the corresponding record in bank.dat.</p>
+      <p><strong>Project scope:</strong> An educational simulation for learning transaction logic and persistent records; not a real banking application.</p>
+    </div>
+  </details>
+  <div class="project-actions"><a href="https://github.com/Yogesh-dev02/CodeAlpha_BankManagementSystem" aria-label="View source — Bank Account Management System">View source ↗</a></div>
+</article>
+<article data-type="C" class="project-detail-card">
+  <small>C programming · Mathematical algorithms</small>
+  <h3>Matrix Operations</h3>
+  <p class="project-overview">A console tool for performing common matrix calculations on two-dimensional integer arrays.</p>
+  <ul class="project-features" aria-label="Key features"><li>Matrix addition, multiplication and transpose</li><li>Checks dimension compatibility before operations</li><li>Accepts matrix dimensions from 1 to 10</li></ul>
+  <details class="project-details">
+    <summary>Technical details</summary>
+    <div class="project-detail-body">
+      <p><strong>Technologies:</strong> C, 2D arrays, nested loops, user-defined functions and conditional statements.</p>
+      <p><strong>How it works:</strong> Addition combines corresponding elements, multiplication uses nested loops for row-column products, and transpose swaps rows and columns.</p>
+      <p><strong>Project scope:</strong> Demonstrates array manipulation, reusable functions and algorithmic problem solving.</p>
+    </div>
+  </details>
+  <div class="project-actions"><a href="https://github.com/Yogesh-dev02/CodeAlpha_MatrixOperations" aria-label="View source — Matrix Operations">View source ↗</a></div>
+</article>
+<article data-type="C" class="project-detail-card">
+  <small>C programming · Programming fundamentals</small>
+  <h3>Basic Calculator</h3>
+  <p class="project-overview">A lightweight command-line calculator that performs four arithmetic operations on two user-entered numbers.</p>
+  <ul class="project-features" aria-label="Key features"><li>Addition, subtraction, multiplication and division</li><li>Division-by-zero and invalid-menu-choice checks</li><li>Display floating-point results to two decimal places</li></ul>
+  <details class="project-details">
+    <summary>Technical details</summary>
+    <div class="project-detail-body">
+      <p><strong>Technologies:</strong> C, printf, scanf, switch-case, arithmetic operators and conditionals.</p>
+      <p><strong>How it works:</strong> The program reads the selected menu option and two floating-point values, then executes the matching switch case.</p>
+      <p><strong>Project scope:</strong> Demonstrates fundamental programming control flow and simple error handling.</p>
+    </div>
+  </details>
+  <div class="project-actions"><a href="https://github.com/Yogesh-dev02/CodeAlpha_Calculator" aria-label="View source — Basic Calculator">View source ↗</a></div>
+</article>
+<article data-type="Web" class="project-detail-card">
+  <small>Web development · Browser-based tool</small>
+  <h3>Interactive Web Calculator</h3>
+  <p class="project-overview">A browser calculator designed to make everyday arithmetic easier through an interactive interface.</p>
+  <ul class="project-features" aria-label="Key features"><li>Enter calculations through a web interface</li><li>Keyboard input</li><li>Decimal number support</li></ul>
+  <details class="project-details">
+    <summary>Technical details</summary>
+    <div class="project-detail-body">
+      <p><strong>Technologies:</strong> HTML, CSS and JavaScript.</p>
+      <p><strong>How it works:</strong> The interface accepts numeric input and arithmetic operations directly in the browser.</p>
+      <p><strong>Project scope:</strong> Explores interactive frontend controls and basic calculation logic.</p>
+    </div>
+  </details>
+  
+</article>
 </div></section>
 <section class="split" id="about">
 <div><small>02 / About</small><h2>About me</h2>
@@ -254,8 +404,9 @@ filters.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   filters.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', item === button));
-  document.querySelectorAll('article').forEach(card => {
-    card.hidden = button.textContent !== 'All' && card.dataset.type !== button.textContent;
+  document.querySelectorAll('#projects article').forEach(card => {
+    const filter = button.textContent;
+    card.hidden = filter === 'In progress' ? card.dataset.status !== 'in-progress' : filter !== 'All' && card.dataset.type !== filter;
   });
 });
 // CONTACT FORM - sends voluntary enquiries to the portfolio owner's email
