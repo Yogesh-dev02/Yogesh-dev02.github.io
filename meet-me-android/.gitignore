@@ -1,8 +1,14 @@
 node_modules/
-android/
-ios/
+www/
+*.apk
+*.aab
 *.jks
 *.keystore
 .env
 .env.*
 !.env.example
+android/local.properties
+android/.idea/
+android/**/build/
+android/.gradle/
+android/app/google-services.json

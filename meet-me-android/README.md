@@ -1,45 +1,46 @@
-# Meet Me — Android app project
+# Meet Me — Android application
 
-This folder packages the **existing** Meet Me website in `../meet-me` as an Android application with Capacitor. The website source and its Cloudflare Pages deployment are kept separate and are not replaced.
+Capacitor 8.7.1 packages the current static Meet Me website in `../meet-me` as a native Android WebView app. Website files and the Cloudflare Pages deployment are not modified. The application ID is `com.meetme.community`.
 
 ## Requirements
 
-- Windows 11
-- Node.js 20 or newer
-- Android Studio (current stable) with Android SDK installed
-- A physical Android phone or Android emulator
+- 64-bit Windows 10/11, Node.js 22 or newer, and npm.
+- Android Studio Otter (2025.2.1) or newer; select JDK 21 as the Gradle JDK.
+- Android SDK Platform 36, Build-Tools 36.0.0, Platform-Tools; an Android 7.0+ device (API 24+) or emulator.
+- Internet access for initial npm/Gradle downloads and online Meet Me features.
 
-## Build the Android app
+The native project targets and compiles against API 36. The Gradle wrapper pins Gradle 8.14.3 and its distribution checksum; `package-lock.json` pins the JavaScript dependencies.
 
-Run these commands in PowerShell from this folder:
+## Windows: prepare and open Android Studio
+
+From a checkout of this branch, open PowerShell in `meet-me-android/`:
 
 ```powershell
-cd path\to\Yogesh-dev02.github.io\meet-me-android
-npm install
-npx cap add android
-npx cap sync android
-npx cap open android
+node -v
+npm -v
+npm ci
+npm run android:sync
+npm run android:open
 ```
 
-Android Studio opens the native project. Let Gradle finish syncing, then choose **Build > Build Bundle(s) / APK(s) > Build APK(s)**. Android Studio will show the APK output location. For Play Store distribution, use **Build > Generate Signed Bundle / APK** and create a release Android App Bundle (AAB). Keep the signing key private and backed up.
+The native `android/` source is already present, so do not run `cap add android` again. Install the SDK in Android Studio (Tools > SDK Manager), select JDK 21 in Gradle settings, and let Gradle sync finish. The wrapper stages only the website runtime assets in `www/`; it excludes the old downloaded APK, search verification files, and backend source. After changing the website, run `npm run android:sync` before building.
 
-## Important project layout
+## APK and Android App Bundle
 
-- `../meet-me/` is the current website/PWA and is used as Capacitor's web asset directory.
-- `android/` is generated locally by `npx cap add android`; it is intentionally not committed as a prebuilt binary.
-- Do not move or rename the `meet-me` folder without updating `webDir`.
+- In Android Studio select the `debug` variant and use **Build > Generate Bundle(s) / APK(s) > Generate APK(s)**. Alternatively, run `npm run android:build` with a configured JDK/SDK. The debug APK is `android/app/build/outputs/apk/debug/app-debug.apk`.
+- `npm run android:bundle` builds an **unsigned** release AAB for compilation verification at `android/app/build/outputs/bundle/release/app-release.aab`.
+- For distribution, choose **Build > Generate Signed Bundle / APK**, select the Android App Bundle and `release` variant, and select the real upload keystore. If you have an existing Play app, use its registered upload key and confirm its application ID. For a new Play listing, create and securely back up your upload key and enroll in Play App Signing. Never commit keys, passwords, or signing properties.
 
-## Cross-device installation
+The debug APK and unsigned AAB are verification artifacts, not production release files. The existing website's `Meet-Me-1.3.apk` is a different debug-signed Android package (`io.github.yogeshdev02.meetme`, manifest version 1.2); this wrapper preserves the PR's distinct package ID and does not replace or upgrade that installed application. Do not assume the existing key is compatible.
 
-The current website already includes a web app manifest and standalone display settings. Users can install it directly without an APK:
+## Verification checklist
 
-- Android Chrome: menu (⋮) → **Install app** / **Add to Home screen**
-- iPhone Safari: Share → **Add to Home Screen**
-- Windows Edge/Chrome: browser install icon or menu → **Install Meet Me**
+- `npm ci` succeeds, `npm run android:sync` copies the latest web assets and Gradle sync has no errors.
+- Build `assembleDebug` and `bundleRelease`; check the APK's package, min/target SDK and signature. CI builds both variants without production signing credentials.
+- Install the debug APK on a real Android phone and check startup, login, posts/messages, file uploads, camera and microphone permissions, voice/video calls, and deep links. Confirm network access and backend authentication/CORS redirects for the Capacitor local origin.
+- Background push is **not implemented by this wrapper**. Native FCM/push integration and server-side device registration must be configured and tested separately before promising closed-app delivery.
+- Test the signed release on devices and use Play Console internal testing before production. Confirm permissions, privacy policy, Data Safety disclosures and Play Console requirements. The AAB generated without signing is not upload-ready.
 
-## Notes
+## Source and generated files
 
-- The Android app uses the same bundled website files, so web changes should be followed by `npx cap sync android` before rebuilding.
-- Features that depend on online services still need internet access. This setup does not claim full offline support.
-- iOS native packaging requires macOS and Xcode. The PWA remains installable on iPhone without a Mac.
-- Before public release, test login, uploads, notifications, calls, camera/microphone permissions, and deep links on real devices. Confirm Android notification permission behavior and your production privacy policy.
+Commit the native Android project, Gradle wrapper and lockfile; do not commit `node_modules/`, `www/`, synced web assets, Gradle outputs, APK/AAB binaries, SDK paths, keystores or secrets. iOS native packaging still requires macOS/Xcode. The existing PWA is unaffected.
