@@ -3,3 +3,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://yogesh-dev02.github.io/sitemap.xml
+Sitemap: https://yogesh-dev02.github.io/Portfolio/sitemap.xml
