@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Meet Me</string>
+    <string name="title_activity_main">Meet Me</string>
+    <string name="package_name">com.meetme.community</string>
+    <string name="custom_url_scheme">com.meetme.community</string>
+</resources>
