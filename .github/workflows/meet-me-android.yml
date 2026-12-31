@@ -1,0 +1,64 @@
+name: Meet Me Android verification
+
+on:
+  pull_request:
+    paths:
+      - 'meet-me/**'
+      - 'meet-me-android/**'
+      - '.github/workflows/meet-me-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: meet-me-android
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: meet-me-android/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Set up Android SDK 36
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: '13114758'
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Sync web assets and native project
+        run: npm run android:sync
+      - name: Build debug APK and unsigned release AAB
+        run: ./gradlew --no-daemon assembleDebug bundleRelease
+        working-directory: meet-me-android/android
+      - name: Verify Android outputs
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > apk-metadata.txt
+          grep -q "package: name='com.meetme.community'" apk-metadata.txt
+          grep -q "targetSdkVersion:'36'" apk-metadata.txt
+          unzip -tq "$AAB"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Meet-Me-Android-verification
+          path: |
+            meet-me-android/android/app/build/outputs/apk/debug/app-debug.apk
+            meet-me-android/android/app/build/outputs/bundle/release/app-release.aab
+            meet-me-android/apk-metadata.txt
+          if-no-files-found: error
+          retention-days: 14

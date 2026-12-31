@@ -1,0 +1,25 @@
+{
+  "name": "meet-me-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android application wrapper for the existing Meet Me PWA",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "android:assets": "node scripts/stage-web.mjs",
+    "android:add": "npm run android:assets && cap add android",
+    "android:sync": "npm run android:assets && cap sync android",
+    "android:open": "cap open android",
+    "android:build": "npm run android:sync && node scripts/gradle.mjs assembleDebug",
+    "android:bundle": "npm run android:sync && node scripts/gradle.mjs bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1",
+    "typescript": "5.9.3"
+  }
+}
